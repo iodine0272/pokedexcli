@@ -3,10 +3,21 @@ package pokeapi
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 )
 
 func (c *Client) ListLocation(pageURL string) (RespShallowLocations, error) {
+
+	var locationsResp RespShallowLocations
+	if data, isCached := c.cache.Get(pageURL); isCached {
+		err := json.Unmarshal(data, &locationsResp)
+		if err != nil {
+			return RespShallowLocations{}, fmt.Errorf("Error decoding the json: %w", err)
+		}
+		return locationsResp, nil
+	}
+
 	req, err := http.NewRequest("GET", pageURL, nil)
 	if err != nil {
 		return RespShallowLocations{}, fmt.Errorf("Error creating the request: %w", err)
@@ -18,12 +29,16 @@ func (c *Client) ListLocation(pageURL string) (RespShallowLocations, error) {
 	}
 	defer res.Body.Close()
 
-	var locationsResp RespShallowLocations
-	err = json.NewDecoder(res.Body).Decode(&locationsResp)
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		return RespShallowLocations{}, fmt.Errorf("error reading the data: %w", err)
+	}
+
+	err = json.Unmarshal(data, &locationsResp)
 	if err != nil {
 		return RespShallowLocations{}, fmt.Errorf("Error decoding the json: %w", err)
 	}
-	fmt.Println(locationsResp)
+	c.cache.Add(pageURL, data)
 
 	return locationsResp, nil
 }

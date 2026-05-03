@@ -22,7 +22,6 @@ type cliCommand struct {
 }
 
 func startRepl(cfg *config) {
-	// cfgPtr := &config{}
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")

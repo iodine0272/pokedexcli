@@ -7,7 +7,7 @@ import (
 func commandMapNext(cfg *config) error {
 	var url string
 	if cfg.next == nil && cfg.previous == nil {
-		url = "https://pokeapi.co/api/v2/location-area/"
+		url = "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20"
 	} else if cfg.next == nil && cfg.previous != nil {
 		fmt.Println("you're on the last page")
 		return nil
