@@ -20,12 +20,12 @@ func (c *Client) ListLocation(pageURL string) (RespShallowLocations, error) {
 
 	req, err := http.NewRequest("GET", pageURL, nil)
 	if err != nil {
-		return RespShallowLocations{}, fmt.Errorf("Error creating the request: %w", err)
+		return RespShallowLocations{}, fmt.Errorf("error creating the request: %w", err)
 	}
 
 	res, err := c.httpClient.Do(req)
 	if err != nil {
-		return RespShallowLocations{}, fmt.Errorf("Error with the request: %w", err)
+		return RespShallowLocations{}, fmt.Errorf("error with the request: %w", err)
 	}
 	defer res.Body.Close()
 
@@ -36,7 +36,7 @@ func (c *Client) ListLocation(pageURL string) (RespShallowLocations, error) {
 
 	err = json.Unmarshal(data, &locationsResp)
 	if err != nil {
-		return RespShallowLocations{}, fmt.Errorf("Error decoding the json: %w", err)
+		return RespShallowLocations{}, fmt.Errorf("error decoding the json: %w", err)
 	}
 	c.cache.Add(pageURL, data)
 

@@ -4,10 +4,11 @@ import (
 	"fmt"
 )
 
-func commandMapNext(cfg *config) error {
+func commandMapNext(cfg *config, name string) error {
 	var url string
 	if cfg.next == nil && cfg.previous == nil {
 		url = "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20"
+		// url = baseURL + "/api/v2/location-area/?offset=0&limit=20"
 	} else if cfg.next == nil && cfg.previous != nil {
 		fmt.Println("you're on the last page")
 		return nil
@@ -17,7 +18,7 @@ func commandMapNext(cfg *config) error {
 	return commandMap(cfg, url)
 }
 
-func commandMapBack(cfg *config) error {
+func commandMapBack(cfg *config, name string) error {
 	if cfg.previous == nil {
 		fmt.Println("you're on the first page")
 		return nil
