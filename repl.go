@@ -9,10 +9,13 @@ import (
 	"github.com/iodine0272/pokedexcli/internal/pokeapi"
 )
 
+type pokedex map[string]pokeapi.RespPokemon
+
 type config struct {
 	pokeapiClient pokeapi.Client
 	next          *string
 	previous      *string
+	pokedex       pokedex
 }
 
 type cliCommand struct {
@@ -73,6 +76,11 @@ func getCommands() map[string]cliCommand {
 			name:        "explore",
 			description: "Explore locations",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch",
+			description: "Catch Pokemon",
+			callback:    commandCatch,
 		},
 	}
 }
